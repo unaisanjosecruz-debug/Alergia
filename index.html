@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <meta name="description" content="Una ficha clara de alergias alimentarias para compartir con el restaurante." />
+    <title>Alergia — tu ficha, lista para el restaurante</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#inicio" aria-label="Alergia, inicio">
+          <span class="brand-mark" aria-hidden="true">a.</span>
+          <span>alergia<span class="brand-period">.</span></span>
+        </a>
+        <span class="privacy-pill"><span class="lock-icon" aria-hidden="true"></span> Solo en tu dispositivo</span>
+      </header>
+
+      <section id="home-view" class="home-view" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow"><span class="eyebrow-line"></span> COME CON MÁS CLARIDAD</p>
+          <h1 id="page-title">Tu mesa.<br /><span class="heading-soft">Tus reglas.</span></h1>
+          <p class="intro-copy">Una ficha sencilla para que el restaurante sepa qué comprobar antes de servir.</p>
+        </div>
+
+        <section class="card profile-card" aria-label="Tu ficha de alergias">
+          <div class="card-heading">
+            <div>
+              <span class="section-label">TU FICHA</span>
+              <h2 id="profile-heading">Prepara tu ficha</h2>
+            </div>
+            <button id="edit-button" class="icon-button" type="button" aria-label="Editar ficha" title="Editar ficha">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.1 6.1 3.8 3.8M4 20l4-.8L19.6 7.6a2.1 2.1 0 0 0-3-3L5 16.2 4 20Z" /></svg>
+            </button>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            <div class="empty-illustration" aria-hidden="true"><span>+</span><i></i><i></i><i></i></div>
+            <p>Añade las alergias para preparar una tarjeta que puedas enseñar en la mesa.</p>
+            <button id="create-button" class="button button-dark" type="button">Crear mi ficha <span aria-hidden="true">↗</span></button>
+          </div>
+
+          <div id="profile-summary" class="profile-summary" hidden>
+            <div class="person-row"><span id="person-initial" class="person-initial" aria-hidden="true">A</span><div><span class="summary-label">FICHA DE</span><h3 id="person-name">Mi ficha</h3></div></div>
+            <div class="allergy-list-heading"><span class="summary-label">ALERGIAS</span><span id="allergy-count" class="count-pill">0</span></div>
+            <ul id="allergy-list" class="allergy-list"></ul>
+            <div id="note-preview-wrap" class="note-preview-wrap" hidden><span class="summary-label">NOTA PARA COCINA</span><p id="note-preview"></p></div>
+            <div class="card-actions">
+              <button id="show-card-button" class="button button-dark" type="button">Enseñar en el restaurante <span aria-hidden="true">↗</span></button>
+              <button id="share-button" class="button button-light" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg> Compartir ficha</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="reassurance-row"><span class="reassurance-icon" aria-hidden="true">✳</span><p>Tu información se queda en tu dispositivo.<br /><span>El restaurante siempre debe confirmar cada plato.</span></p></div>
+        <footer class="footer"><span>Hecha para dar tranquilidad a la mesa.</span><span>v1.0</span></footer>
+      </section>
+
+      <section id="form-view" class="form-view" hidden aria-labelledby="form-title">
+        <button id="back-button" class="back-button" type="button"><span aria-hidden="true">←</span> Volver a mi ficha</button>
+        <div class="form-intro"><p class="eyebrow"><span class="eyebrow-line"></span> TU INFORMACIÓN</p><h1 id="form-title">Cuéntanos<br /><span class="heading-soft">lo importante.</span></h1><p class="intro-copy">Así el personal de sala puede compartirlo con cocina.</p></div>
+        <form id="profile-form" class="card form-card">
+          <label class="field-label" for="name-input">Nombre <span class="optional">(opcional)</span></label>
+          <input id="name-input" name="name" class="text-input" type="text" autocomplete="name" maxlength="60" placeholder="¿Cómo te llamas?" />
+          <div class="field-row"><label class="field-label" for="allergy-input">Alergias alimentarias</label><span class="required-mark">Obligatorio</span></div>
+          <p class="field-help">Añade una a una las alergias que quieres comunicar.</p>
+          <div class="add-allergy-row"><input id="allergy-input" class="text-input" type="text" maxlength="60" placeholder="Por ejemplo, cacahuete" /><button id="add-allergy-button" class="add-button" type="button" aria-label="Añadir alergia">Añadir <span aria-hidden="true">+</span></button></div>
+          <div id="form-allergy-list" class="form-allergy-list" aria-live="polite"></div>
+          <label class="field-label notes-label" for="notes-input">Nota para cocina <span class="optional">(opcional)</span></label>
+          <p class="field-help">Añade un detalle que tu familia quiera compartir, como una instrucción sobre ingredientes o utensilios.</p>
+          <textarea id="notes-input" class="text-input notes-input" maxlength="300" rows="3" placeholder="Ej.: Por favor, consulten con cocina antes de preparar el pedido."></textarea>
+          <p id="form-error" class="form-error" role="alert" hidden>Añade al menos una alergia para guardar la ficha.</p>
+          <button class="button button-dark save-button" type="submit">Guardar mi ficha <span aria-hidden="true">↗</span></button>
+          <p class="privacy-note"><span aria-hidden="true">⌑</span> Se guarda únicamente en este navegador.</p>
+        </form>
+      </section>
+
+      <section id="restaurant-view" class="restaurant-view" hidden aria-labelledby="restaurant-title">
+        <button id="close-restaurant-button" class="back-button restaurant-back" type="button"><span aria-hidden="true">←</span> Volver</button>
+        <article class="restaurant-card">
+          <header class="restaurant-header"><span class="restaurant-logo" aria-hidden="true">a.</span><div class="restaurant-heading-actions"><span id="restaurant-tag" class="restaurant-tag">AVISO AL RESTAURANTE</span><button id="language-button" class="language-button" type="button" aria-label="Show this card in English">EN ↗</button></div></header>
+          <div class="alert-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 44 41H4L24 5Z"/><path d="M24 17v11M24 34v.5"/></svg></div>
+          <p id="restaurant-kicker" class="restaurant-kicker">POR FAVOR, LEAN ANTES DE SERVIR</p>
+          <h1 id="restaurant-title">Alergias<br />alimentarias</h1>
+          <p id="restaurant-person" class="restaurant-person" hidden></p>
+          <div id="restaurant-allergies" class="restaurant-allergies"></div>
+          <section id="restaurant-note-wrap" class="restaurant-note-wrap" hidden><span>NOTA PARA COCINA</span><p id="restaurant-note"></p></section>
+          <div id="restaurant-warning" class="restaurant-warning"><span class="warning-dot" aria-hidden="true">!</span><p>Por favor, comprueben todos los ingredientes y la contaminación cruzada con cocina antes de servir.</p></div>
+          <p id="restaurant-thanks" class="restaurant-thanks">Gracias por ayudarnos a cuidar cada detalle.</p>
+        </article>
+        <p id="screen-tip" class="screen-tip"><span aria-hidden="true">☼</span><span id="screen-tip-text">Puedes enseñar esta pantalla al personal de sala.</span></p>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>

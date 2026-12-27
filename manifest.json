@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Alergia — ficha para restaurantes",
+  "short_name": "Alergia",
+  "description": "Tu ficha de alergias alimentarias, lista para enseñar al restaurante.",
+  "lang": "es-ES",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f5f0",
+  "theme_color": "#f6f5f0",
+  "categories": ["food", "health"],
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
