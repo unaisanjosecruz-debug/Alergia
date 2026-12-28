@@ -1,6 +1,6 @@
 # Alergia
 
-Una ficha personal para compartir alergias alimentarias con el restaurante. La versión Android funciona sin Internet y guarda los datos solo en el almacenamiento local de la app.
+Una ficha personal para compartir alergias alimentarias y los platos que vas a pedir. La versión Android funciona sin Internet, crea un QR que el personal puede escanear y guarda los datos solo en el almacenamiento local de la app.
 
 ## APK de Android
 

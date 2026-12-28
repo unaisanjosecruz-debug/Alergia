@@ -49,6 +49,7 @@
             <div class="allergy-list-heading"><span class="summary-label">ALERGIAS</span><span id="allergy-count" class="count-pill">0</span></div>
             <ul id="allergy-list" class="allergy-list"></ul>
             <div id="note-preview-wrap" class="note-preview-wrap" hidden><span class="summary-label">NOTA PARA COCINA</span><p id="note-preview"></p></div>
+            <div id="dishes-preview-wrap" class="note-preview-wrap" hidden><span class="summary-label">PLATOS DE HOY</span><ul id="dishes-preview" class="dishes-preview"></ul></div>
             <div class="card-actions">
               <button id="show-card-button" class="button button-dark" type="button">Abrir tarjeta para la mesa <span aria-hidden="true">↗</span></button>
               <button id="share-button" class="button button-light" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg> Enviar para guardar</button>
@@ -75,6 +76,10 @@
           <label class="field-label notes-label" for="notes-input">Nota para cocina <span class="optional">(opcional)</span></label>
           <p class="field-help">Añade un detalle que tu familia quiera compartir, como una instrucción sobre ingredientes o utensilios.</p>
           <textarea id="notes-input" class="text-input notes-input" maxlength="300" rows="3" placeholder="Ej.: Por favor, consulten con cocina antes de preparar el pedido."></textarea>
+          <label class="field-label dishes-label" for="dish-input">Platos que voy a pedir <span class="optional">(opcional)</span></label>
+          <p class="field-help">Anota los platos que quieres pedir para que cocina compruebe cada uno.</p>
+          <div class="add-allergy-row"><input id="dish-input" class="text-input" type="text" maxlength="80" placeholder="Por ejemplo, pasta sin gluten" /><button id="add-dish-button" class="add-button" type="button" aria-label="Añadir plato">Añadir <span aria-hidden="true">+</span></button></div>
+          <div id="dish-editor-list" class="form-allergy-list" aria-live="polite"></div>
           <p id="form-error" class="form-error" role="alert" hidden>Añade al menos una alergia para guardar la ficha.</p>
           <button class="button button-dark save-button" type="submit">Guardar mi ficha <span aria-hidden="true">↗</span></button>
           <p class="privacy-note"><span aria-hidden="true">⌑</span> Se guarda únicamente en este navegador.</p>
@@ -91,7 +96,9 @@
           <p id="restaurant-person" class="restaurant-person" hidden></p>
           <div id="restaurant-allergies" class="restaurant-allergies"></div>
           <section id="restaurant-note-wrap" class="restaurant-note-wrap" hidden><span>NOTA PARA COCINA</span><p id="restaurant-note"></p></section>
+          <section id="restaurant-dishes-wrap" class="restaurant-note-wrap" hidden><span id="restaurant-dishes-label">PLATOS QUE VOY A PEDIR</span><ul id="restaurant-dishes" class="restaurant-dishes"></ul></section>
           <div id="restaurant-warning" class="restaurant-warning"><span class="warning-dot" aria-hidden="true">!</span><p>Por favor, comprueben todos los ingredientes y la contaminación cruzada con cocina antes de servir.</p></div>
+          <button id="qr-button" class="button button-light qr-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 18v2M18 18h2v2"/></svg> Mostrar QR para guardar</button>
           <p id="restaurant-thanks" class="restaurant-thanks">Gracias por ayudarnos a cuidar cada detalle.</p>
         </article>
         <p id="screen-tip" class="screen-tip"><span aria-hidden="true">☼</span><span id="screen-tip-text">Puedes enseñar esta pantalla al personal de sala.</span></p>

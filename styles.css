@@ -707,4 +707,17 @@ button:focus-visible,a:focus-visible {
   gap:8px}
 .restaurant-note-wrap p,.note-preview-wrap p {
   white-space:pre-line}
+.translation-label,.dishes-label {
+  margin-top:16px}
+.dishes-preview,.restaurant-dishes {
+  display:grid;
+  gap:5px;
+  margin:8px 0 0;
+  padding-left:18px;
+  color:#51564b;
+  font-size:12px;
+  line-height:1.5}
+.qr-button {
+  width:100%;
+  margin-top:14px}
 

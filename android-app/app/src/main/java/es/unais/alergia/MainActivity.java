@@ -13,6 +13,17 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.ImageView;
+import android.widget.Toast;
+import android.app.AlertDialog;
+import android.graphics.Bitmap;
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.EncodeHintType;
+import com.google.zxing.WriterException;
+import com.google.zxing.qrcode.QRCodeWriter;
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
+import java.util.EnumMap;
+import java.util.Map;
 
 public final class MainActivity extends Activity {
     private WebView webView;
@@ -62,6 +73,37 @@ public final class MainActivity extends Activity {
                 intent.putExtra(Intent.EXTRA_TEXT, text);
                 startActivity(Intent.createChooser(intent, "Compartir ficha"));
             });
+        }
+
+        @JavascriptInterface
+        public void showQr(String text) {
+            try {
+                Map<EncodeHintType, Object> hints = new EnumMap<>(EncodeHintType.class);
+                hints.put(EncodeHintType.CHARACTER_SET, "UTF-8");
+                hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.M);
+                hints.put(EncodeHintType.MARGIN, 2);
+                com.google.zxing.common.BitMatrix matrix = new QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, 840, 840, hints);
+                Bitmap bitmap = Bitmap.createBitmap(matrix.getWidth(), matrix.getHeight(), Bitmap.Config.RGB_565);
+                for (int y = 0; y < matrix.getHeight(); y++) {
+                    for (int x = 0; x < matrix.getWidth(); x++) {
+                        bitmap.setPixel(x, y, matrix.get(x, y) ? Color.rgb(32, 39, 32) : Color.WHITE);
+                    }
+                }
+                runOnUiThread(() -> {
+                    ImageView image = new ImageView(MainActivity.this);
+                    image.setImageBitmap(bitmap);
+                    image.setAdjustViewBounds(true);
+                    image.setPadding(24, 24, 24, 24);
+                    new AlertDialog.Builder(MainActivity.this)
+                        .setTitle("Escanea para guardar la ficha")
+                        .setMessage("El QR contiene alergias, notas de cocina y los platos indicados.")
+                        .setView(image)
+                        .setPositiveButton("Cerrar", null)
+                        .show();
+                });
+            } catch (WriterException error) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "La ficha es demasiado larga para un QR. Usa «Enviar para guardar». ", Toast.LENGTH_LONG).show());
+            }
         }
 
         @JavascriptInterface

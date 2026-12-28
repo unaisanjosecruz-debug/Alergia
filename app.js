@@ -18,6 +18,7 @@ const elements = {
 let profile = loadProfile();
 let draftAllergies = [];
 let draftTranslations = {};
+let draftDishes = [];
 let toastTimer;
 let restaurantLanguage = 'es';
 
@@ -32,6 +33,7 @@ function loadProfile() {
       notes: typeof value.notes === 'string' ? value.notes : '',
       allergies: value.allergies.filter((item) => typeof item === 'string').slice(0, 30),
       translations: value.translations && typeof value.translations === 'object' ? value.translations : {},
+      dishes: Array.isArray(value.dishes) ? value.dishes.filter((item) => typeof item === 'string').slice(0, 20) : [],
     };
   } catch {
     return null;
@@ -73,6 +75,13 @@ function renderProfile() {
   const hasNotes = Boolean(profile.notes.trim());
   document.querySelector('#note-preview-wrap').hidden = !hasNotes;
   document.querySelector('#note-preview').textContent = profile.notes.trim();
+  document.querySelector('#dishes-preview-wrap').hidden = !profile.dishes.length;
+  const dishesPreview = document.querySelector('#dishes-preview');
+  dishesPreview.replaceChildren(...profile.dishes.map((dish) => {
+    const item = document.createElement('li');
+    item.textContent = dish;
+    return item;
+  }));
 }
 
 function openEditor() {
@@ -80,9 +89,11 @@ function openEditor() {
   elements.notesInput.value = profile?.notes ?? '';
   draftAllergies = profile ? [...profile.allergies] : [];
   draftTranslations = profile ? { ...profile.translations } : {};
+  draftDishes = profile ? [...profile.dishes] : [];
   elements.error.hidden = true;
   elements.allergyInput.value = '';
   renderDraft();
+  renderDishesDraft();
   showView('form');
 }
 
@@ -133,6 +144,45 @@ function addAllergy() {
   elements.allergyInput.focus();
 }
 
+function renderDishesDraft() {
+  const list = document.querySelector('#dish-editor-list');
+  list.replaceChildren(...draftDishes.map((dish, index) => {
+    const chip = document.createElement('span');
+    chip.className = 'allergy-chip';
+    const label = document.createElement('span');
+    label.textContent = dish;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', `Quitar plato ${dish}`);
+    remove.addEventListener('click', () => {
+      draftDishes.splice(index, 1);
+      renderDishesDraft();
+    });
+    chip.append(label, remove);
+    return chip;
+  }));
+}
+
+function addDish() {
+  const input = document.querySelector('#dish-input');
+  const value = input.value.trim();
+  if (!value) return input.focus();
+  if (draftDishes.some((dish) => dish.toLocaleLowerCase('es') === value.toLocaleLowerCase('es'))) {
+    input.value = '';
+    showToast('Ese plato ya está en la lista.');
+    return;
+  }
+  if (draftDishes.length >= 20) {
+    showToast('Puedes añadir hasta 20 platos.');
+    return;
+  }
+  draftDishes.push(value);
+  input.value = '';
+  renderDishesDraft();
+  input.focus();
+}
+
 function showView(view) {
   elements.home.hidden = view !== 'home';
   elements.form.hidden = view !== 'form';
@@ -153,8 +203,8 @@ function makeShareText(language = restaurantLanguage) {
   if (!profile) return '';
   const name = profile.name.trim();
   const lines = language === 'en'
-    ? ['IMPORTANT — FOOD ALLERGIES', ...(name ? [`For: ${name}`] : []), '', ...profile.allergies.map((allergy) => `• ${profile.translations?.[allergy] || allergy}`), ...(profile.notes.trim() ? ['', 'NOTE FOR THE KITCHEN', profile.notes.trim()] : []), '', 'Please check all ingredients and cross-contact with the kitchen before serving.']
-    : ['IMPORTANTE — ALERGIAS ALIMENTARIAS', ...(name ? [`Ficha de: ${name}`] : []), '', ...profile.allergies.map((allergy) => `• ${allergy}`), ...(profile.notes.trim() ? ['', 'NOTA PARA COCINA', profile.notes.trim()] : []), '', 'Por favor, comprueben todos los ingredientes y la contaminación cruzada con cocina antes de servir.'];
+    ? ['IMPORTANT — FOOD ALLERGIES', ...(name ? [`For: ${name}`] : []), '', ...profile.allergies.map((allergy) => `• ${profile.translations?.[allergy] || allergy}`), ...(profile.dishes.length ? ['', 'DISHES TO ORDER', ...profile.dishes.map((dish) => `• ${dish}`)] : []), ...(profile.notes.trim() ? ['', 'NOTE FOR THE KITCHEN', profile.notes.trim()] : []), '', 'Please check all ingredients and cross-contact with the kitchen before serving.']
+    : ['IMPORTANTE — ALERGIAS ALIMENTARIAS', ...(name ? [`Ficha de: ${name}`] : []), '', ...profile.allergies.map((allergy) => `• ${allergy}`), ...(profile.dishes.length ? ['', 'PLATOS QUE VOY A PEDIR', ...profile.dishes.map((dish) => `• ${dish}`)] : []), ...(profile.notes.trim() ? ['', 'NOTA PARA COCINA', profile.notes.trim()] : []), '', 'Por favor, comprueben todos los ingredientes y la contaminación cruzada con cocina antes de servir.'];
   return lines.join('\n');
 }
 
@@ -162,14 +212,15 @@ function renderRestaurant() {
   const english = restaurantLanguage === 'en';
   document.documentElement.lang = english ? 'en' : 'es';
   const strings = english
-    ? { language: 'ES ↗', languageLabel: 'Mostrar esta ficha en español', tag: 'RESTAURANT NOTICE', kicker: 'PLEASE READ BEFORE SERVING', note: 'NOTE FOR THE KITCHEN', warning: 'Please check all ingredients and cross-contact with the kitchen before serving.', thanks: 'Thank you for helping us take care of every detail.', tip: 'You can show this screen to restaurant staff.' }
-    : { language: 'EN ↗', languageLabel: 'Mostrar esta ficha en inglés', tag: 'AVISO AL RESTAURANTE', kicker: 'POR FAVOR, LEAN ANTES DE SERVIR', note: 'NOTA PARA COCINA', warning: 'Por favor, comprueben todos los ingredientes y la contaminación cruzada con cocina antes de servir.', thanks: 'Gracias por ayudarnos a cuidar cada detalle.', tip: 'Puedes enseñar esta pantalla al personal de sala.' };
+    ? { language: 'ES ↗', languageLabel: 'Mostrar esta ficha en español', tag: 'RESTAURANT NOTICE', kicker: 'PLEASE READ BEFORE SERVING', note: 'NOTE FOR THE KITCHEN', dishes: 'DISHES TO ORDER', warning: 'Please check all ingredients and cross-contact with the kitchen before serving.', thanks: 'Thank you for helping us take care of every detail.', tip: 'You can show this screen to restaurant staff.' }
+    : { language: 'EN ↗', languageLabel: 'Mostrar esta ficha en inglés', tag: 'AVISO AL RESTAURANTE', kicker: 'POR FAVOR, LEAN ANTES DE SERVIR', note: 'NOTA PARA COCINA', dishes: 'PLATOS QUE VOY A PEDIR', warning: 'Por favor, comprueben todos los ingredientes y la contaminación cruzada con cocina antes de servir.', thanks: 'Gracias por ayudarnos a cuidar cada detalle.', tip: 'Puedes enseñar esta pantalla al personal de sala.' };
   document.querySelector('#language-button').textContent = strings.language;
   document.querySelector('#language-button').setAttribute('aria-label', strings.languageLabel);
   document.querySelector('#restaurant-tag').textContent = strings.tag;
   document.querySelector('#restaurant-kicker').textContent = strings.kicker;
   document.querySelector('#restaurant-title').innerHTML = english ? 'Food<br>allergies' : 'Alergias<br>alimentarias';
   document.querySelector('#restaurant-note-wrap span').textContent = strings.note;
+  document.querySelector('#restaurant-dishes-label').textContent = strings.dishes;
   document.querySelector('#restaurant-warning p').textContent = strings.warning;
   document.querySelector('#restaurant-thanks').textContent = strings.thanks;
   document.querySelector('#screen-tip-text').textContent = strings.tip;
@@ -193,6 +244,12 @@ function renderRestaurant() {
   const hasNotes = Boolean(profile.notes.trim());
   document.querySelector('#restaurant-note-wrap').hidden = !hasNotes;
   document.querySelector('#restaurant-note').textContent = profile.notes.trim();
+  document.querySelector('#restaurant-dishes-wrap').hidden = !profile.dishes.length;
+  document.querySelector('#restaurant-dishes').replaceChildren(...profile.dishes.map((dish) => {
+    const item = document.createElement('li');
+    item.textContent = dish;
+    return item;
+  }));
   document.querySelector('#screen-tip-text').textContent = strings.tip;
 }
 
@@ -234,6 +291,13 @@ document.querySelector('#create-button').addEventListener('click', openEditor);
 document.querySelector('#edit-button').addEventListener('click', openEditor);
 document.querySelector('#back-button').addEventListener('click', () => showView('home'));
 document.querySelector('#add-allergy-button').addEventListener('click', addAllergy);
+document.querySelector('#add-dish-button').addEventListener('click', addDish);
+document.querySelector('#dish-input').addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    addDish();
+  }
+});
 elements.allergyInput.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') {
     event.preventDefault();
@@ -253,6 +317,7 @@ elements.formElement.addEventListener('submit', (event) => {
     name: elements.nameInput.value.trim(),
     allergies,
     translations: draftTranslations,
+    dishes: draftDishes,
     notes: elements.notesInput.value.trim(),
   });
   if (saved) showView('home');
@@ -264,6 +329,14 @@ document.querySelector('#show-card-button').addEventListener('click', () => {
   showView('restaurant');
 });
 document.querySelector('#close-restaurant-button').addEventListener('click', () => showView('home'));
+document.querySelector('#qr-button').addEventListener('click', () => {
+  const text = makeShareText(restaurantLanguage);
+  if (window.AndroidShare?.showQr) {
+    window.AndroidShare.showQr(text);
+  } else {
+    showToast('El QR está disponible en la app Android.');
+  }
+});
 document.querySelector('#language-button').addEventListener('click', () => {
   restaurantLanguage = restaurantLanguage === 'es' ? 'en' : 'es';
   renderRestaurant();
