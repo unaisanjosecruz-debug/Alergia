@@ -208,6 +208,22 @@ function makeShareText(language = restaurantLanguage) {
   return lines.join('\n');
 }
 
+function makeDocumentUrl() {
+  const payload = {
+    version: 1,
+    language: restaurantLanguage,
+    name: profile.name.trim(),
+    allergies: profile.allergies.map((allergy) => restaurantLanguage === 'en' ? (profile.translations?.[allergy] || allergy) : allergy),
+    dishes: profile.dishes,
+    note: profile.notes.trim(),
+  };
+  const bytes = new TextEncoder().encode(JSON.stringify(payload));
+  let binary = '';
+  bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+  const encoded = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `https://unaisanjosecruz-debug.github.io/Alergia/share.html#${encoded}`;
+}
+
 function renderRestaurant() {
   const english = restaurantLanguage === 'en';
   document.documentElement.lang = english ? 'en' : 'es';
@@ -330,11 +346,13 @@ document.querySelector('#show-card-button').addEventListener('click', () => {
 });
 document.querySelector('#close-restaurant-button').addEventListener('click', () => showView('home'));
 document.querySelector('#qr-button').addEventListener('click', () => {
-  const text = makeShareText(restaurantLanguage);
+  const documentUrl = makeDocumentUrl();
   if (window.AndroidShare?.showQr) {
-    window.AndroidShare.showQr(text);
+    window.AndroidShare.showQr(documentUrl);
+  } else if (navigator.share) {
+    navigator.share({ title: 'Ficha de alergias', url: documentUrl }).catch(() => {});
   } else {
-    showToast('El QR está disponible en la app Android.');
+    navigator.clipboard?.writeText(documentUrl).then(() => showToast('Enlace de la ficha copiado.')).catch(() => showToast('No se pudo copiar el enlace.'));
   }
 });
 document.querySelector('#language-button').addEventListener('click', () => {

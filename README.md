@@ -1,6 +1,6 @@
 # Alergia
 
-Una ficha personal para compartir alergias alimentarias y los platos que vas a pedir. La versión Android funciona sin Internet, crea un QR que el personal puede escanear y guarda los datos solo en el almacenamiento local de la app.
+Una ficha personal para compartir alergias alimentarias y los platos que vas a pedir. La versión Android funciona sin Internet, crea un QR que abre [la ficha web](https://unaisanjosecruz-debug.github.io/Alergia/share.html) y guarda los datos solo en el almacenamiento local de la app.
 
 ## APK de Android
 
@@ -16,4 +16,6 @@ En el móvil, abre **Opciones de desarrollador → Depuración inalámbrica → 
 
 ## Privacidad y uso
 
-La app no necesita ni usa un servidor. El contenido es informativo y no puede confirmar ingredientes ni evitar contaminación cruzada: el restaurante siempre debe verificarlo con cocina.
+La app guarda la ficha en el dispositivo. GitHub Pages solo sirve la plantilla que abre el QR; el contenido viaja dentro del propio enlace. El contenido es informativo y el restaurante siempre debe verificar ingredientes y contaminación cruzada con cocina.
+
+La página de la ficha lee el contenido desde el fragmento del enlace del QR. El sitio entrega la plantilla; el contenido de cada ficha se queda dentro del QR y del navegador que lo abre.
