@@ -17,6 +17,7 @@ const elements = {
 
 let profile = loadProfile();
 let draftAllergies = [];
+let draftTranslations = {};
 let toastTimer;
 let restaurantLanguage = 'es';
 
@@ -30,6 +31,7 @@ function loadProfile() {
       name: typeof value.name === 'string' ? value.name : '',
       notes: typeof value.notes === 'string' ? value.notes : '',
       allergies: value.allergies.filter((item) => typeof item === 'string').slice(0, 30),
+      translations: value.translations && typeof value.translations === 'object' ? value.translations : {},
     };
   } catch {
     return null;
@@ -77,6 +79,7 @@ function openEditor() {
   elements.nameInput.value = profile?.name ?? '';
   elements.notesInput.value = profile?.notes ?? '';
   draftAllergies = profile ? [...profile.allergies] : [];
+  draftTranslations = profile ? { ...profile.translations } : {};
   elements.error.hidden = true;
   elements.allergyInput.value = '';
   renderDraft();
@@ -119,6 +122,11 @@ function addAllergy() {
     return;
   }
   draftAllergies.push(value);
+  const englishInput = document.querySelector('#allergy-english-input');
+  const translation = englishInput.value.trim();
+  const knownTranslations = { cacahuete: 'peanut', cacahuate: 'peanut', 'frutos secos': 'tree nuts', nuez: 'walnut', leche: 'milk', huevo: 'egg', trigo: 'wheat', gluten: 'gluten', soja: 'soy', soya: 'soy', sésamo: 'sesame', sesamo: 'sesame', mostaza: 'mustard', pescado: 'fish', marisco: 'shellfish', crustáceos: 'crustaceans', moluscos: 'molluscs', altramuz: 'lupin', apio: 'celery', sulfitos: 'sulfites' };
+  draftTranslations[value] = translation || knownTranslations[value.toLocaleLowerCase('es')] || '';
+  englishInput.value = '';
   elements.allergyInput.value = '';
   elements.error.hidden = true;
   renderDraft();
@@ -145,7 +153,7 @@ function makeShareText(language = restaurantLanguage) {
   if (!profile) return '';
   const name = profile.name.trim();
   const lines = language === 'en'
-    ? ['IMPORTANT — FOOD ALLERGIES', ...(name ? [`For: ${name}`] : []), '', ...profile.allergies.map((allergy) => `• ${allergy}`), ...(profile.notes.trim() ? ['', 'NOTE FOR THE KITCHEN', profile.notes.trim()] : []), '', 'Please check all ingredients and cross-contact with the kitchen before serving.']
+    ? ['IMPORTANT — FOOD ALLERGIES', ...(name ? [`For: ${name}`] : []), '', ...profile.allergies.map((allergy) => `• ${profile.translations?.[allergy] || allergy}`), ...(profile.notes.trim() ? ['', 'NOTE FOR THE KITCHEN', profile.notes.trim()] : []), '', 'Please check all ingredients and cross-contact with the kitchen before serving.']
     : ['IMPORTANTE — ALERGIAS ALIMENTARIAS', ...(name ? [`Ficha de: ${name}`] : []), '', ...profile.allergies.map((allergy) => `• ${allergy}`), ...(profile.notes.trim() ? ['', 'NOTA PARA COCINA', profile.notes.trim()] : []), '', 'Por favor, comprueben todos los ingredientes y la contaminación cruzada con cocina antes de servir.'];
   return lines.join('\n');
 }
@@ -178,7 +186,7 @@ function renderRestaurant() {
     marker.setAttribute('aria-hidden', 'true');
     marker.textContent = '!';
     const text = document.createElement('span');
-    text.textContent = allergy;
+    text.textContent = restaurantLanguage === 'en' ? (profile.translations?.[allergy] || allergy) : allergy;
     item.append(marker, text);
     return item;
   }));
@@ -244,6 +252,7 @@ elements.formElement.addEventListener('submit', (event) => {
   const saved = saveProfile({
     name: elements.nameInput.value.trim(),
     allergies,
+    translations: draftTranslations,
     notes: elements.notesInput.value.trim(),
   });
   if (saved) showView('home');

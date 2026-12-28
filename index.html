@@ -23,8 +23,8 @@
       <section id="home-view" class="home-view" aria-labelledby="page-title">
         <div class="intro">
           <p class="eyebrow"><span class="eyebrow-line"></span> COME CON MÁS CLARIDAD</p>
-          <h1 id="page-title">Tu mesa.<br /><span class="heading-soft">Tus reglas.</span></h1>
-          <p class="intro-copy">Una ficha sencilla para que el restaurante sepa qué comprobar antes de servir.</p>
+          <h1 id="page-title">Disfrutad la mesa.<br /><span class="heading-soft">Nosotros ponemos la claridad.</span></h1>
+          <p class="intro-copy">Tus alergias, en una ficha fácil de enseñar, compartir y guardar.</p>
         </div>
 
         <section class="card profile-card" aria-label="Tu ficha de alergias">
@@ -50,8 +50,8 @@
             <ul id="allergy-list" class="allergy-list"></ul>
             <div id="note-preview-wrap" class="note-preview-wrap" hidden><span class="summary-label">NOTA PARA COCINA</span><p id="note-preview"></p></div>
             <div class="card-actions">
-              <button id="show-card-button" class="button button-dark" type="button">Enseñar en el restaurante <span aria-hidden="true">↗</span></button>
-              <button id="share-button" class="button button-light" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg> Compartir ficha</button>
+              <button id="show-card-button" class="button button-dark" type="button">Abrir tarjeta para la mesa <span aria-hidden="true">↗</span></button>
+              <button id="share-button" class="button button-light" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg> Enviar para guardar</button>
             </div>
           </div>
         </section>
@@ -69,6 +69,8 @@
           <div class="field-row"><label class="field-label" for="allergy-input">Alergias alimentarias</label><span class="required-mark">Obligatorio</span></div>
           <p class="field-help">Añade una a una las alergias que quieres comunicar.</p>
           <div class="add-allergy-row"><input id="allergy-input" class="text-input" type="text" maxlength="60" placeholder="Por ejemplo, cacahuete" /><button id="add-allergy-button" class="add-button" type="button" aria-label="Añadir alergia">Añadir <span aria-hidden="true">+</span></button></div>
+          <label class="field-label translation-label" for="allergy-english-input">Nombre en inglés <span class="optional">(opcional si aparece una sugerencia)</span></label>
+          <input id="allergy-english-input" class="text-input" type="text" maxlength="60" placeholder="English name" />
           <div id="form-allergy-list" class="form-allergy-list" aria-live="polite"></div>
           <label class="field-label notes-label" for="notes-input">Nota para cocina <span class="optional">(opcional)</span></label>
           <p class="field-help">Añade un detalle que tu familia quiera compartir, como una instrucción sobre ingredientes o utensilios.</p>
